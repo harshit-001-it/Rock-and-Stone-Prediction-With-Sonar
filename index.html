@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonar Detection Hub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Link to external CSS with versioning to prevent caching -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+</head>
+
+<body>
+    <div class="background-blob"></div>
+
+    <header>
+        <h1>SONAR SHIELD</h1>
+        <p class="subtitle">AI-Powered Underwater Target Classification</p>
+    </header>
+
+    <div class="main-container">
+        <div class="tabs">
+            <button id="singleTab" class="tab-btn active" onclick="switchTab('single')">Single Check</button>
+            <button id="batchTab" class="tab-btn" onclick="switchTab('batch')">Batch Upload</button>
+        </div>
+
+        <!-- Single Prediction Section -->
+        <div id="singleSection">
+            <form id="predictionForm">
+                <div class="input-grid" id="inputGrid">
+                    <!-- Generating 60 inputs via JS -->
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-secondary" onclick="fillRandom()">
+                        Random Sample
+                    </button>
+                    <button type="submit" class="btn-primary" id="predictBtn">
+                        <span id="btnText">Detect Target</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Batch Prediction Section -->
+        <div id="batchSection" style="display: none;">
+            <div class="upload-zone" id="dropZone">
+                <i class="upload-icon">📁</i>
+                <p>Drag & Drop Sonar CSV File</p>
+                <span class="subtitle">Or click to select (60 columns required)</span>
+                <input type="file" id="fileInput" accept=".csv" style="display: none;">
+            </div>
+
+            <div id="fileInfo" style="display: none; margin-top: 1rem; color: var(--primary);">
+                Selected: <span id="fileName"></span>
+            </div>
+
+            <div class="actions" style="margin-top: 2rem;">
+                <button type="button" class="btn-primary" id="uploadBtn" disabled onclick="handleFileUpload()">
+                    <span id="uploadBtnText">Process Batch</span>
+                    <div class="loader" id="uploadLoader"></div>
+                </button>
+            </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel">
+            <p class="prediction-label">SYSTEM CLASSIFICATION</p>
+            <div class="result-content">
+                <div class="prediction-text" id="predictionResult">--</div>
+                <div class="confidence">
+                    <p class="prediction-label">CONFIDENCE</p>
+                    <div class="confidence-val" id="confidenceVal">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JS -->
+    <!-- Link to external JS with versioning -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=1.1"></script>
+</body>
+
+</html>
